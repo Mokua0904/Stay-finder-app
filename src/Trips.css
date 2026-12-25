@@ -1,0 +1,112 @@
+.trips { padding: 32px 0 72px; }
+.trips__head { margin-bottom: 24px; }
+.trips__head h1 { margin: 0 0 6px; font-size: 28px; }
+.trips__head p { margin: 0; color: var(--muted); }
+.trips__list { display: flex; flex-direction: column; gap: 18px; }
+.tripCard {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.tripCard--cancelled { opacity: 0.72; }
+.tripCard > img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; }
+.tripCard__body { padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.tripCard__top { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tripBadge {
+  font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: var(--green-soft); color: var(--green);
+}
+.tripBadge--cancelled { background: var(--danger-soft); color: var(--danger); }
+.tripCard__ref { font-size: 12px; color: var(--muted); font-weight: 600; }
+.tripCard__body h3 { margin: 0; font-size: 19px; }
+.tripCard__titleLink { text-decoration: none; color: inherit; }
+.tripCard__titleLink:hover h3 { color: var(--brand); }
+.tripCard__location { margin: 0; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.tripCard__meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.tripCard__meta span { display: inline-flex; align-items: center; gap: 4px; }
+.tripCard__split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  background: var(--sand);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.tripCard__split div { display: flex; flex-direction: column; gap: 2px; }
+.tripCard__split span { color: var(--muted); }
+.tripCard__split strong { color: var(--ink); font-size: 13px; }
+.tripCard__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.tripCard__demoNote { font-size: 11px; color: var(--muted); font-weight: 600; }
+.tripCard__dispute {
+  background: var(--danger-soft);
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+.tripCard__dispute strong { display: block; color: var(--danger); margin-bottom: 2px; }
+.tripCard__dispute p { margin: 0; color: var(--ink); }
+.trips__section { margin-top: 48px; }
+.trips__viewings { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.viewingCard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 13px;
+}
+.viewingCard__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.viewingCard h3 { margin: 0 0 6px; font-size: 15px; }
+.viewingCard p { margin: 0 0 6px; color: var(--muted); }
+.viewingCard__note { font-size: 12px; }
+.trips__empty {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 56px 24px;
+  text-align: center;
+}
+.trips__empty h3 { margin: 0 0 8px; }
+.trips__empty p { color: var(--muted); margin: 0 auto 20px; max-width: 420px; }
+
+.balanceModal { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px; }
+.balanceModal h2 { margin: 0; font-size: 18px; }
+.balanceModal p { margin: 0; font-size: 13px; color: var(--muted); }
+.balanceModal__amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--sand);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.balanceModal__amount strong { font-size: 18px; color: var(--ink); }
+.balanceModal__hint { font-size: 12px; }
+.balanceModal__actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.balanceModal .field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.balanceModal .field input {
+  padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: #fff; color: var(--ink); font-size: 14px; font-weight: 500;
+}
+
+@media (max-width: 700px) {
+  .tripCard { grid-template-columns: 1fr; }
+  .tripCard > img { height: 200px; }
+}

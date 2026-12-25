@@ -1,45 +1,154 @@
 .banner {
-  background: url("https://media.cntraveler.com/photos/5db1d0dd11c1e500092e7133/master/pass/airbnb-ski-aspen-28328347.jpg") center center;
-  height: 50vh;
   position: relative;
+  min-height: 560px;
+  background-image: url("https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 56px 0;
 }
-
+.banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 20, 0.86) 0%,
+    rgba(15, 23, 20, 0.55) 55%,
+    rgba(15, 23, 20, 0.2) 100%
+  );
+}
+.banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.banner__eyebrow {
+  display: inline-block;
+  background: rgba(224, 79, 62, 0.95);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
 .banner__info {
-    background-color: black;
-    color: white;
-    padding-top: 25vh;
-    padding-left: 50px;
-    padding-right: 50px;
-    padding-bottom: 40px;
-    width: 300px;
+  max-width: 680px;
 }
-
-.banner__search {
-    display: flex;
-    flex-direction: column;
+.banner__info h1 {
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.05;
+  margin: 0 0 14px;
+  font-weight: 800;
 }
-
-.banner__searchButton {
-  background-color: white !important;
-  font-weight: 900 !important;
-  text-transform: inherit !important;
-  color: #ff7779 !important;
+.banner__info h5 {
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 24px;
 }
-
-.banner__info > button {
-    background-color: #ff7779;
-    color: white;
-    text-transform: inherit;
-    margin-top: 20px;
-    font-weight: 600;
+.banner__searchRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
 }
-
-.banner__info > button:hover {
-    background-color: white;
-    color: #ff7779;
+.banner__searchForm {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 6px 6px 18px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 520px;
+}
+.banner__searchForm input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--ink);
+  background: transparent;
+  min-width: 0;
+}
+.banner__searchBtn {
+  border: none;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+}
+.banner__datesBtn {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.banner__datePanel {
+  max-width: 720px;
+  margin-bottom: 16px;
+}
+.banner__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.banner__chip {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.banner__chip:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+.banner__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 8px;
+}
+.banner__stat strong {
+  display: block;
+  font-size: 20px;
+}
+.banner__stat span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+}
+@media (max-width: 700px) {
+  .banner {
+    padding: 40px 0;
+    min-height: auto;
   }
-  
-
-.banner__info > h5 {
-    margin-top: 10px;
+  .banner__info h1 {
+    font-size: 32px;
+  }
+  .banner__stats {
+    gap: 16px;
+  }
 }

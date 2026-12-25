@@ -1,4 +1,117 @@
+.home {
+  padding-bottom: 16px;
+}
 .home__section {
-    display: flex;
-    padding: 30px;
+  max-width: 1200px;
+  margin: 44px auto 0;
+  padding: 0 24px;
+}
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.home__destinations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home__destination {
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 130px;
+}
+.home__destination span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.home__destination:hover {
+  border-color: var(--brand);
+}
+.home__trust {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.home__trustCard {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.home__trustCard svg {
+  color: var(--brand);
+  font-size: 28px;
+}
+.home__trustCard h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.home__trustCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.home__hostCta {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+}
+.home__hostCard {
+  background: linear-gradient(120deg, #1f6f50, #143d2d);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.home__hostCard h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+.home__hostCard p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 560px;
+}
+.home__hostActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.home__hostCard .btn--primary {
+  background: #fff;
+  color: #143d2d;
+}
+.home__hostCard .btn--ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+@media (max-width: 700px) {
+  .home__section {
+    padding: 0 18px;
   }
+  .home__hostCard {
+    padding: 24px;
+  }
+}

@@ -1,47 +1,30 @@
 .search {
-    position: absolute;
-    top: 35px;
-    left: 25%;
-    width: 100vw;
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  width: min(680px, 100%);
+  margin-bottom: 14px;
 }
-
-.search > h2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 559px;
-    padding: 10px;
-    background-color: white;
-    position: absolute;
-    left: 0;
-    top: 380px;
+.search .rdrCalendarWrapper {
+  font-size: 12px;
 }
-
-.search > input {
-    width: 539px;
-    padding: 20px;
-    position: absolute;
-    left: 0;
-    height: 30px;
-    top: 420px;
-    border: none;
-  }
-  
-.search > input:focus {
-    outline-width: 0;
+.search__guestsLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  margin: 10px 0 6px;
 }
-
-.search > button {
-    position: absolute;
-    left: 0;
-    top: 480px;
-    text-transform: inherit !important;
-    background-color: #ff7779;
-    color: white;
-    width: 579px;
-  }
-
-.search > button:hover {
-    background-color: white;
-    color: #ff7779;
+.search__input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+.search__submit {
+  width: 100%;
 }

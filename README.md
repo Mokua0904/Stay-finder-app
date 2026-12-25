@@ -1,68 +1,113 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# StayFinder KE
 
-## Available Scripts
+Verified BNBs, apartments and beach homes across Kenya. Prices in KES. Deposits held in escrow until you confirm the stay matched the listing.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## The problem
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Short-stay bookings in Kenya fail for six concrete reasons, and most booking sites ignore all of them:
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+| # | What goes wrong | What a Kenyan guest actually says |
+|---|---|---|
+| 1 | Fake listings and catfish photos | "The pictures were a different house" |
+| 2 | M-Pesa deposit disappears | "I sent 40% deposit, host stopped replying" |
+| 3 | Guests damage the place | "They said 2 guests, 40 people showed up" |
+| 4 | Real specs are buried | "Does the WiFi actually work? Is there backup power? Where is it really — Kilimani or 30 minutes from Kilimani?" |
+| 5 | Deals happen on WhatsApp, not on websites | "I found it on IG, DM'd the host, sent deposit on WhatsApp" |
+| 6 | Deposit plus balance is the norm, not an exception | "I paid 40% to book, the rest at check-in" |
 
-### `npm test`
+StayFinder KE is a frontend demo of a trust-first marketplace built around those six problems, not a generic Airbnb skin.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## What this is and what it is not
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+This is: a working single-page app that demonstrates the trust architecture, the escrow payment flow, the real-spec filters, the guest verification flow, the dispute path, and the WhatsApp handoff end to end, clickable, and deployable.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+This is not: a production marketplace with real payments. There is no backend. M-Pesa, escrow, identity verification and payouts are simulated in the browser with `localStorage`. The table below states exactly what is real and what is mocked.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## What is real vs. simulated
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+| Feature | Status | What it needs in production |
+|---|---|---|
+| Listings, search, filters, sorting | Real | — |
+| URL-shareable search state (filters, dates, guests) | Real | — |
+| Wishlist (heart, header badge, `/wishlist`) | Real | — |
+| Host dashboard, add-listing flow | Real | Backend + media storage |
+| WhatsApp deep link (`wa.me/<phone>?text=...`) | Real | — |
+| Verification badges and host trust card | Shown, data hardcoded | Verification ops + records store |
+| Escrow state machine | State in `localStorage` | PSP account (Pesapal, Flutterwave) |
+| M-Pesa STK push | Simulated with `setTimeout` | Daraja API + webhooks |
+| Card payment | Form validation only | PCI-compliant processor |
+| Guest ID verification | Name and ID number accepted | Smile ID, M-Pesa name lookup |
+| Reviews | Sample reviews rotated by hash | Reviews attached to real bookings |
+| Refundable damage deposit | Line item in breakdown | Real hold and refund mechanics |
+| Dispute flow | UI and state transitions | Support ops + ticketing |
+| Host payouts | Final escrow state only | Bank or M-Pesa payout API |
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Every "Simulated" or "Shown" row is honest: the flow is real and clickable, the money is not.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+---
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Features
 
-## Learn More
+### Guest
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Home with categories, destinations, featured stays and hero search
+- Search page with shareable URL state: `q`, `type`, `region`, `minPrice`, `maxPrice`, `guests`, `start`, `end`, `superhost`, `verified`, `power`, `water`, `security`, `wifiMin`, `landmarkMax`, `amenities`, `sort`
+- Listing detail: gallery, host trust card, verification card, real specs grid, amenities, house rules, location, reviews, similar stays
+- Booking modal with guest verification (name and ID) and house-rules acceptance
+- Wishlist with silent, Instagram-style like (heart fills red, pops, no toast)
+- Trips page with escrow timeline, balance payment, confirm-stay, release-funds, dispute flow
+- Request-a-viewing flow for Nairobi listings
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Trust
 
-### Code Splitting
+- Verified badge on every listing card, search result, listing detail and host preview
+- Pending verification badge on newly created host listings
+- Host trust card: ID verification method, completed stays, response rate, response time, disputes count, member since
+- Listing verification card: photos verified (with date and verifier), location verified, number of physical inspections, last inspection date
+- Real specs grid: WiFi Mbps, power backup type, water source, security type, landmark and distance in km, check-in type
+- WhatsApp deep link on every listing with prefilled message including dates, guests and listing URL
+- Dispute flow: raise a dispute with reason and description; funds stay in escrow until resolved
+- View-before-pay request form (Nairobi listings only)
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+### Escrow
 
-### Analyzing the Bundle Size
+- Deposit percentage is host-defined (typically 35 to 40 percent, range 20 to 50 percent)
+- Checkout breakdown shows: subtotal, cleaning fee, service fee (8 percent), refundable damage deposit, total, deposit now, balance at check-in
+- State machine: `deposit_held` to `checked_in` to `confirmed` to `funds_released`
+- Any time from `checked_in` or `confirmed`: `disputed` to `refunded` or `funds_released`
+- Cancellation refunds the deposit (`refunded` and booking status `Cancelled`)
+- Every transition logged as an event with timestamp, actor and note
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+### Search and discovery
 
-### Making a Progressive Web App
+- Text search across title, location, region, type, description, host name, amenities
+- Property type chips (BNB, Apartment, Villa, Bungalow, Beach House, Penthouse)
+- Region dropdown (Nairobi, Mombasa, Diani / Kwale, Watamu / Malindi, Naivasha / Nakuru, Nyeri / Nanyuki, Kisumu, Eldoret)
+- Price range in KES, guest count, dates
+- Real-spec filters: power backup, water source, security, minimum WiFi Mbps, distance to landmark
+- Verified-only toggle, superhost toggle, amenity checkboxes
+- Sort: recommended, price ascending, price descending, top rated, most reviewed
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
+### Host
 
-### Advanced Configuration
+- Stats: my listings, bookings, escrow held, rating
+- Add-listing form with all trust fields (WhatsApp phone, real specs, deposit percentage)
+- Live preview card
+- New listings publish immediately with Pending verification badge and appear in Home and Search
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
+---
 
-### Deployment
+## Quick start
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
+```bash
+# from the project folder
+npm install
+npm run dev
 
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Open https://localhost:3000.
